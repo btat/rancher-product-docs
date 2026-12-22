@@ -1,7 +1,7 @@
 = Release Notes
 :description: View release notes to find information about current and past versions of the product and changes in each release
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 
 ifeval::["{build-type}" == "product"]

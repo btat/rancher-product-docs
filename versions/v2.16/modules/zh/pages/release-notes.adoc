@@ -1,6 +1,6 @@
 = 发行说明
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 
 ifeval::["{build-type}" == "product"]
