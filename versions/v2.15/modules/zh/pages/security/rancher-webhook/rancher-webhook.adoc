@@ -1,6 +1,6 @@
 = {rancher-product-name} Webhook
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-16
+:revdate: 2027-02-26
 :page-revdate: {revdate}
 :community-path: reference-guides/rancher-webhook.adoc 
 :product-path: security/rancher-webhook/rancher-webhook.adoc
@@ -8,6 +8,11 @@ ifeval::["{build-type}" != "community"]
 :xref-psa-pss: xref:security/psa-pss.adoc
 endif::[]
 ifeval::["{build-type}" == "community"]
+| v2.15.7
+| v0.11.7
+| &cross;
+| &#10003;
+
 :xref-psa-pss: xref:how-to-guides/new-user-guides/authentication-permissions-and-global-configuration/pod-security-standards.adoc
 endif::[]
 

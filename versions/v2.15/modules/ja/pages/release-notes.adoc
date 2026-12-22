@@ -1,6 +1,6 @@
 = リリースノート
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-16
+:revdate: 2027-02-26
 :page-revdate: {revdate}
 
 [#_current_version]
