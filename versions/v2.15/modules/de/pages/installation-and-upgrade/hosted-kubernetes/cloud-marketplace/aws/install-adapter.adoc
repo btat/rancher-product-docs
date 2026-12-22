@@ -1,10 +1,13 @@
 = Installation des Adapters
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-16
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 :community-path: integrations-in-rancher/cloud-marketplace/aws-cloud-marketplace/install-adapter.adoc 
 :product-path: installation-and-upgrade/hosted-kubernetes/cloud-marketplace/aws/install-adapter.adoc
 ifeval::["{build-type}" != "community"]
+| v2.15.6
+| v110.0.1+up10.0.1
+
 :xref-helm-chart-options: xref:installation-and-upgrade/references/helm-chart-options.adoc
 endif::[]
 ifeval::["{build-type}" == "community"]

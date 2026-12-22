@@ -1,11 +1,16 @@
 = {rancher-product-name} Webhook
 :description: Learn how to use the Webhook to manage Kubernetes resources and enhance security for Rancher-managed clusters
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-16
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 :page-community-path: reference-guides/rancher-webhook.adoc 
 :page-product-path: security/rancher-webhook/rancher-webhook.adoc
 ifeval::["{build-type}" != "community"]
+| v2.15.6
+| v0.11.7
+| &#10003;
+| &cross;
+
 :xref-psa-pss: xref:security/psa-pss.adoc
 endif::[]
 ifeval::["{build-type}" == "community"]
