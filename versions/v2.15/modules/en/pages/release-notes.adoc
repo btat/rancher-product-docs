@@ -1,7 +1,7 @@
 = Release Notes
 :description: View release notes to find information about current and past versions of the product and changes in each release
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-16
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 
 ifeval::["{build-type}" == "product"]
@@ -12,8 +12,8 @@ ifeval::["{build-type}" == "product"]
 | Version | Release Notes | Support Matrix | Prime | Community
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. CURRENT VERSION.
-| v2.15.5
-| xref:release-notes/v2.15.5.adoc[View]
+| v2.15.6
+| xref:release-notes/v2.15.6.adoc[View]
 | N/A
 | &#10003;
 | N/A
@@ -28,6 +28,12 @@ ifeval::["{build-type}" == "product"]
 | Version | Release Notes | Support Matrix | Prime | Community
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PAST VERSIONS.
+| v2.15.5
+| xref:release-notes/v2.15.5.adoc[View]
+| https://www.suse.com/suse-rancher/support-matrix/all-supported-versions/rancher-v2-15-5/[View]
+| &#10003;
+| N/A
+
 | v2.15.4
 | xref:release-notes/v2.15.4.adoc[View]
 | https://www.suse.com/suse-rancher/support-matrix/all-supported-versions/rancher-v2-15-4/[View]
