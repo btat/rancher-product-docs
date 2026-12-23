@@ -1,6 +1,6 @@
 = Fonctionnalités dont la prise en charge a cessé dans {rancher-product-name}
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 :community-path: faq/deprecated-features.adoc 
 :product-path: faq/deprecated-features.adoc
@@ -20,6 +20,9 @@ ifeval::["{build-type}" != "community"]
 | Version du correctif | Date de la version
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PRODUCT.
+| https://github.com/rancher/rancher/releases/tag/v2.16.2[2.16.2]
+| 2027-01-27
+
 | https://github.com/rancher/rancher/releases/tag/v2.16.1[2.16.1]
 | 2026-12-16
 

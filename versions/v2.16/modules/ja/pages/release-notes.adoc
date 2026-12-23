@@ -1,6 +1,6 @@
 = リリースノート
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 
 ifeval::["{build-type}" == "product"]
@@ -11,26 +11,28 @@ ifeval::["{build-type}" == "product"]
 | バージョン | リリースノート | サポートマトリックス
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. CURRENT VERSION.
-| v2.16.1
-| xref:release-notes/v2.16.1.adoc[View]
+| v2.16.2
+| xref:release-notes/v2.16.2.adoc[View]
 | N/A
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. CURRENT VERSION END.
 
 |===
 
-// TODO: uncomment table when x.y.2 is released
-// [#_past_versions]
-// == これまでのバージョン
+[#_past_versions]
+== これまでのバージョン
 
-// |===
-// | バージョン | リリースノート | サポートマトリックス
+|===
+| バージョン | リリースノート | サポートマトリックス
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PAST VERSIONS.
+| v2.16.1
+| xref:release-notes/v2.16.1.adoc[View]
+| https://www.suse.com/suse-rancher/support-matrix/all-supported-versions/rancher-v2-16-1/[View]
+
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PAST VERSIONS END.
 
-// |===
-// TODO
+|===
 endif::[]
 ifeval::["{build-type}" == "community"]
 [#_current_version]

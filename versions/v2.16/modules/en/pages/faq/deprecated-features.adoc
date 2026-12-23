@@ -1,7 +1,7 @@
 = Deprecated Features in {rancher-product-name}
 :description: Find information about Ranchers deprecation policy, where to find deprecated features, and what to expect when marked for deprecation
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2027-01-27
 :page-revdate: {revdate}
 :page-community-path: faq/deprecated-features.adoc 
 :page-product-path: faq/deprecated-features.adoc
@@ -21,6 +21,9 @@ ifeval::["{build-type}" != "community"]
 | Rancher Version | Release Date
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PRODUCT.
+| https://github.com/rancher/rancher/releases/tag/v2.16.2[2.16.2]
+| 2027-01-27
+
 | https://github.com/rancher/rancher/releases/tag/v2.16.1[2.16.1]
 | 2026-12-16
 
