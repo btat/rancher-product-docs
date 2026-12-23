@@ -1,6 +1,6 @@
 = Notas de versão
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2027-02-26
 :page-revdate: {revdate}
 
 ifeval::["{build-type}" == "product"]

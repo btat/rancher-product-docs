@@ -8,7 +8,7 @@ asciidoc:
   attributes:
     rancher-product-name: "Rancher Community"
     rancher-helm-repo: "rancher-latest"
-    current-patch-version: 2.16.0
+    current-patch-version: 2.16.3
     page-target-edit-version: "v2.16"
     # docs links
     harvester-docs-version: v1.7
