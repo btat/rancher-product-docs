@@ -1,7 +1,7 @@
 = Release Notes
 :description: View release notes to find information about current and past versions of the product and changes in each release
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-16
+:revdate: 2027-02-26
 :page-revdate: {revdate}
 
 ifeval::["{build-type}" == "product"]
@@ -71,11 +71,11 @@ ifeval::["{build-type}" == "community"]
 | Version | Release Notes | Support Matrix | Prime | Community
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. CURRENT COMMUNITY VERSION.
-| v2.15.5
-| https://github.com/rancher/rancher/releases/tag/v2.15.5[GitHub Release]
+| v2.15.7
+| https://github.com/rancher/rancher/releases/tag/v2.15.7[GitHub Release]
+| N/A
 | N/A
 | &#10003;
-| N/A
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. CURRENT COMMUNITY VERSION END.
 
 |===
@@ -87,6 +87,12 @@ ifeval::["{build-type}" == "community"]
 | Version | Release Notes | Support Matrix | Prime | Community
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PAST COMMUNITY VERSIONS.
+| v2.15.5
+| https://github.com/rancher/rancher/releases/tag/v2.15.5[GitHub Release]
+| https://www.suse.com/suse-rancher/support-matrix/all-supported-versions/rancher-v2-15-5/[View]
+| &#10003;
+| N/A
+
 | v2.15.4
 | https://documentation.suse.com/cloudnative/rancher-manager/latest/en/release-notes/v2.15.4.html[SUSE Rancher Prime]
 | https://www.suse.com/suse-rancher/support-matrix/all-supported-versions/rancher-v2-15-4/[View]
