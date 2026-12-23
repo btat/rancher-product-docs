@@ -755,6 +755,27 @@ main() {
   local antora_file_community_latest="${DOCS_REPO_PATH}/community-docs/latest/antora.yml"
   local antora_file_srfa="${DOCS_REPO_PATH}/versions/${minor_version_with_v}/antora-yml/antora-srfa.yml"
 
+  # Collect antora-*.yml and antora.yml files in versions/${minor_version_with_v}
+  local versions_antora_files=()
+  local -A seen_antora_files=()
+  local candidate_patterns=(
+    "${DOCS_REPO_PATH}/versions/${minor_version_with_v}/antora-yml"/antora-*.yml
+    "${DOCS_REPO_PATH}/versions/${minor_version_with_v}"/antora-*.yml
+    "${DOCS_REPO_PATH}/versions/${minor_version_with_v}/antora.yml"
+  )
+  for pattern in "${candidate_patterns[@]}"; do
+    for f in $pattern; do
+      if [[ -f "$f" ]]; then
+        local real_f
+        real_f=$(realpath "$f")
+        if [[ -z "${seen_antora_files["$real_f"]:-}" ]]; then
+          seen_antora_files["$real_f"]=1
+          versions_antora_files+=("$f")
+        fi
+      fi
+    done
+  done
+
   # Define path to the modules directory where locales are stored
   local modules_path="${DOCS_REPO_PATH}/versions/${minor_version_with_v}/modules"
   # Initialize arrays to keep track of target files and available locales
@@ -833,27 +854,19 @@ main() {
     existing_community_patch=$(awk '/^\s*current-patch-version:/ {print $2}' "$antora_file_community" | tr -d '[:space:]')
   fi
 
-  if [[ "$NEW_CURRENT_PRIME_AVAIL" == "y" && "$NEW_CURRENT_COMMUNITY_AVAIL" == "n" ]]; then
-    # Strip 'v' prefix
-    if [[ -f "$antora_file_versions" ]]; then
-      update_antora_attr "$antora_file_versions" "current-patch-version" "$current_patch_version"
-    fi
-    if [[ -f "$antora_file_srfa" ]]; then
-      update_antora_attr "$antora_file_srfa" "current-patch-version" "$current_patch_version"
-    fi
-  else
-    if [[ -f "$antora_file_versions" && -f "$antora_file_community" ]]; then
-      update_antora_attr "$antora_file_versions" "current-patch-version" "$current_patch_version"
-      update_antora_attr "$antora_file_community" "current-patch-version" "$current_patch_version"
-    fi
-    if [[ -f "$antora_file_srfa" ]]; then
-      update_antora_attr "$antora_file_srfa" "current-patch-version" "$current_patch_version"
-    fi
+  # Only update antora-*.yml / antora.yml in the /versions directory if product=y
+  if [[ "${NEW_CURRENT_PRIME_AVAIL,,}" == "y" ]]; then
+    for f in "${versions_antora_files[@]}"; do
+      update_antora_attr "$f" "current-patch-version" "$current_patch_version"
+    done
   fi
 
-  # Update page-target-edit-version in community-docs/${minor_version_with_v}/antora.yml
-  if [[ -f "$antora_file_community" ]]; then
-    update_antora_attr "$antora_file_community" "page-target-edit-version" "\"${minor_version_with_v}\""
+  # Only update community-docs/<version>/antora.yml if community=y
+  if [[ "${NEW_CURRENT_COMMUNITY_AVAIL,,}" == "y" ]]; then
+    if [[ -f "$antora_file_community" ]]; then
+      update_antora_attr "$antora_file_community" "current-patch-version" "$current_patch_version"
+      update_antora_attr "$antora_file_community" "page-target-edit-version" "\"${minor_version_with_v}\""
+    fi
   fi
 
   # Determine latest non-prerelease minor version under community-docs/ and update community-docs/latest/antora.yml
