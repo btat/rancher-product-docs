@@ -22,20 +22,27 @@ Each Rancher version is designed to be compatible with a single version of the w
 
 NOTE: Rancher manages deployment and upgrade of the webhook. Under most circumstances, no user intervention should be needed to ensure that the webhook version is compatible with the version of Rancher that you are running.
 
+ifeval::["{build-type}" != "community"]
 |===
 | Rancher Version | Webhook Version
 
-// DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT.
-ifeval::["{build-type}" != "community"]
+// DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. PRODUCT.
 | v2.16.1
 | v0.12.3
+
+|===
 endif::[]
 
 ifeval::["{build-type}" == "community"]
+|===
+| Rancher Version | Webhook Version
+
+// DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. COMMUNITY.
 | v2.16
 | v0.12.1
-endif::[]
+
 |===
+endif::[]
 
 [#_why_do_we_need_it]
 == Why Do We Need It?

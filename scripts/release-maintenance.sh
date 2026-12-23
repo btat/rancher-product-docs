@@ -607,84 +607,24 @@ update_release_notes() {
 # Update a simple compatibility matrix file.
 update_matrix() {
   local file="$1"
-  local header_pattern="$2" # Legacy argument, used as fallback
-  
-  # Handle 3-argument legacy calls
-  if [[ $# -eq 3 ]]; then
-    local prime_row="$3"
-    local comm_row="$3"
-    local is_prime="y"
-    local is_comm="y"
-  else
-    local prime_row="$3"
-    local comm_row="$4"
-    local is_prime="$5"
-    local is_comm="$6"
+  local header_pattern="$2"
+  local new_row="$3"
+
+  # Check if the block exists in the file before trying to update it.
+  if ! grep -q "${header_pattern}" "$file"; then
+    return 0
   fi
   
   echo "-> Updating matrix in $file"
-  
-  # Check if file uses the split release model via ifeval blocks (v2.16+ layout)
-  if grep -q 'ifeval::\["{build-type}"\s*\(!=\s*"community"\|==\s*"product"\)\]' "$file"; then
-    if [[ "$is_prime" == "y" ]]; then
-      local has_marker
-      has_marker=$(awk '/ifeval::\["{build-type}"\s*(!=\s*"community"|==\s*"product")\]/{p=1; next} /endif::\[\]/{p=0} p && /\/\/ DO NOT EDIT/{print 1; exit}' "$file")
-      local ex_cmd
-      if [[ "$has_marker" == "1" ]]; then
-        ex_cmd=$(cat <<EOF
-/ifeval::\["{build-type}"\s*\(!=\s*"community"\|==\s*"product"\)\]/;/DO NOT EDIT/a
-${prime_row}
-.
-x
-EOF
-)
-      else
-        ex_cmd=$(cat <<EOF
-/ifeval::\["{build-type}"\s*\(!=\s*"community"\|==\s*"product"\)\]/a
-${prime_row}
-.
-x
-EOF
-)
-      fi
-      run_cmd "$file" "$ex_cmd"
-    fi
-
-    if [[ "$is_comm" == "y" ]]; then
-      local has_marker
-      has_marker=$(awk '/ifeval::\["{build-type}"\s*==\s*"community"\]/{p=1; next} /endif::\[\]/{p=0} p && /\/\/ DO NOT EDIT/{print 1; exit}' "$file")
-      local ex_cmd
-      if [[ "$has_marker" == "1" ]]; then
-        ex_cmd=$(cat <<EOF
-/ifeval::\["{build-type}"\s*==\s*"community"\]/;/DO NOT EDIT/a
-${comm_row}
-.
-x
-EOF
-)
-      else
-        ex_cmd=$(cat <<EOF
-/ifeval::\["{build-type}"\s*==\s*"community"\]/a
-${comm_row}
-.
-x
-EOF
-)
-      fi
-      run_cmd "$file" "$ex_cmd"
-    fi
-  else
-    # Legacy layout or single table
-    local ex_cmd
-    ex_cmd=$(cat <<EOF
+  local ex_cmd
+  ex_cmd=$(cat <<EOF
 /${header_pattern}/a
-${prime_row}
+${new_row}
 .
 x
 EOF
 )
-    run_cmd "$file" "$ex_cmd"
-  fi
+  run_cmd "$file" "$ex_cmd"
 }
 
 # Update an attribute in antora.yml.
@@ -988,10 +928,34 @@ main() {
     # Update the specific AsciiDoc files for the current locale with the new version rows and notes
     update_release_notes "${base_path}/release-notes.adoc" "$VERSION" "$new_current_prime_mark" "$new_current_community_mark"
     if is_csp_adapter_supported "$minor_version_with_v"; then
-      update_matrix "${base_path}/installation-and-upgrade/hosted-kubernetes/cloud-marketplace/aws/install-adapter.adoc" "\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\." "$adapter_row" "$adapter_row" "$NEW_CURRENT_PRIME_AVAIL" "$NEW_CURRENT_COMMUNITY_AVAIL"
+      update_matrix "${base_path}/installation-and-upgrade/hosted-kubernetes/cloud-marketplace/aws/install-adapter.adoc" "\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\." "$adapter_row"
     fi
-    update_matrix "${base_path}/security/rancher-webhook/rancher-webhook.adoc" "\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\." "$webhook_row" "$webhook_row" "$NEW_CURRENT_PRIME_AVAIL" "$NEW_CURRENT_COMMUNITY_AVAIL"
-    update_matrix "${base_path}/faq/deprecated-features.adoc" "\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\." "$deprecated_row" "$deprecated_row" "$NEW_CURRENT_PRIME_AVAIL" "$NEW_CURRENT_COMMUNITY_AVAIL"
+
+    if is_split_release_model "$minor_version_with_v"; then
+      # Update Product block
+      if [[ "$NEW_CURRENT_PRIME_AVAIL" == "y" ]]; then
+        local prod_pattern="\/\/.*PRODUCT\."
+        if ! grep -q "$prod_pattern" "${base_path}/security/rancher-webhook/rancher-webhook.adoc"; then
+          prod_pattern="\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\."
+        fi
+        update_matrix "${base_path}/security/rancher-webhook/rancher-webhook.adoc" "$prod_pattern" "$webhook_row"
+
+        prod_pattern="\/\/.*PRODUCT\."
+        if ! grep -q "$prod_pattern" "${base_path}/faq/deprecated-features.adoc"; then
+          prod_pattern="\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\."
+        fi
+        update_matrix "${base_path}/faq/deprecated-features.adoc" "$prod_pattern" "$deprecated_row"
+      fi
+
+      # Update Community block
+      if [[ "$NEW_CURRENT_COMMUNITY_AVAIL" == "y" ]]; then
+        update_matrix "${base_path}/security/rancher-webhook/rancher-webhook.adoc" "\/\/.*COMMUNITY\." "$webhook_row"
+        update_matrix "${base_path}/faq/deprecated-features.adoc" "\/\/.*COMMUNITY\." "$deprecated_row"
+      fi
+    else
+      update_matrix "${base_path}/security/rancher-webhook/rancher-webhook.adoc" "\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\." "$webhook_row"
+      update_matrix "${base_path}/faq/deprecated-features.adoc" "\/\/ DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT\." "$deprecated_row"
+    fi
   done
 
   echo "✅ All tasks completed."
