@@ -1,6 +1,6 @@
 = 中的弃用功能 {rancher-product-name}
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-17
+:revdate: 2099-09-09
 :page-revdate: {revdate}
 :community-path: faq/deprecated-features.adoc 
 :product-path: faq/deprecated-features.adoc
@@ -31,6 +31,9 @@ ifeval::["{build-type}" == "community"]
 | 补丁版本 | 发行日期
 
 // DO NOT EDIT THIS LINE, REQUIRED BY RELEASE SCRIPT. COMMUNITY.
+| https://github.com/rancher/rancher/releases/tag/v2.16.0[2.16.0]
+| 2099-09-09
+
 | https://github.com/rancher/rancher/releases/tag/v2.16.0[2.16]
 | 2026-11-30
 
